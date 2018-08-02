@@ -28,10 +28,19 @@ Para Arboleda (2012) de la Universidad Icesi, una red es "un sistema de comunica
 
 ## Clasificación de las redes
 
-Por la distancia geográfica entre sus nodos, puede clasificarse en:
+De acuerdo a la **distancia geográfica** entre sus nodos, puede clasificarse en:
 * Redes Área Local: LAN (Local Area Network):
 * Redes de Área Amplia: WAN (Wide Area Network):
 * Redes Área Metropolitana: MAN (Metropolitan Area Network):
+
+De acuerdo con su **funcionamiento**, las redes se pueden clasificar en:
+* Punto a punto: Todos los equipos son semejantes y cada uno se encarga de administrar sus propios recursos e información que comparte con otro. No hay un administrador responsable de los recursos que se comparten en la red.
+* Basadas en Servidor: Un servidor dedicado es un equipo que funciona como prestador de servicios a los demás equipos de la red. Existen servidores especializados tales como:
+     * Servidores de archivos e impresión
+     * Servidores de aplicaciones
+     * Servidores web
+     * Servidores de bases de datos
+       entre otros.
 
 ## Estructura de una red
 
@@ -52,9 +61,46 @@ Los diseños tipológicos más comunes son:
 
 El intercambio de información debe tener tres características:Seguridad, Confiabilidad y Oportunidad.
 
+## Interredes
 
+El Internetworking o conectividad interredes permite conectar equipos e intercambiar información y otros datos o servicios en nodos que no pertenecen a la misma red, la cual permite:
+* Separa los aspectos de comunicación y tecnología de red
+* Oculta los detalles de bajo nivel al usuario
 
+## Modelos de referencia, protocolos y redes basadas en niveles
+Un **Modelo de referencia** permite "definir el alcance y la arquitectura de un sistema".
+Los **Protocolos de comunicación** son reglas y procedimientos para comunicarse.
 
+Los modelos de referencia más utilizados son: OSI de ISO
+Los protocolos más utilizados corresponden a: TCP/IP
+En ambos casos se enfocan en la red como un conjunto de niveles que cooperan entre sí para lograr el correcto funcionamiento de la red.
+
+Cuando hablamos de Protocolo de red, hay tres aspectos importantes a tener en cuenta:
+* Existen muchos protocolos
+* Algunos protocolos funcionan en varios niveles OSI
+* Varios protocolos pueden trabajar juntos en lo que se conoce como una pila o conjunto de protocolos
+
+**¿Cómo funcionan los protocolos?**
+El equipo emisor debe llevar a cabo los pasos señalados en determinado protocolo, de arriba hacia abajo, y el equipo receptor debe realizarlos de abajo hacia arriba.
+* El emisor del protocolo:
+  * Divide los datos en secciones más pequeñas, llamadas paquetes, que el protocolo puede manejar.
+  * Agrega información de direccionamiento a los paquetes para que el equipo destino de la red sepa que los datos le pertenecen.
+  * Prepara los datos para su transmisión real a través de la tarjeta adaptadora de red y hacia el cable de red.
+
+* El receptor del protocolo:
+  * Saca del cable los paquetes de datos
+  * Trae los paquetes de datos al equipo mediante la tarjeta adaptadora de red
+  * Elimina de los paquetes de datos toda la información de transmisión agregada por el equipo emisor
+  * Copia los datos desde los paquetes a un buffer para reagruparlos
+  * Pasa los datos reagrupados a la aplicación en un formato que resulte utilizable
+
+### Red basada en niveles
+La red basada en niveles permite:
+* Reconocer los datos
+* Dividir los datos en fragmentos manejables
+* Agregar información a cada fragmento de datos para determinar su ubicación e identificar al receptor
+* Agregar información para la comprobación de errores
+* Poner los datos sobre la red y enviarlos
 
 # Bibliografía
 * Arboleda, L. (2012). Programación en Red con java.
