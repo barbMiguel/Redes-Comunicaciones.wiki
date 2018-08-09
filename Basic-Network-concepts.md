@@ -32,4 +32,15 @@ Each computer on the internet has at least one IP address by wich can be identif
 Other IP networks are called:
 * **internet**: (lowercase i) A High-Security internal network that is not connected to the global Internet.
 * **Intranet**: Corporate practices of putting lots of data on internal web servers that are not visible to users outside the local network.
-## Internet Address Blocks
+
+### Internet Address Blocks
+To avoid the conflict of two devices having the same IP address, blocks of IPv4 are assigned to Internet service providers (ISPs) by their regional Internet registry.
+
+### Network Address Translation
+The routers that connect the local networks to the ISP translate these local addresses to a much smaller set of routable addresses. NAT consists in converting, in real time, the addresses used in the transported packets.
+
+### Firewalls
+The hardware and software that sit between the Internet and the local network, chacking all the data that comes in or out to make sure it's kosher, is called a _**firewall**_.
+The firewall, which often is part of the router, may perform other tasks, such as Network Address Translation.
+
+### Proxy Servers
