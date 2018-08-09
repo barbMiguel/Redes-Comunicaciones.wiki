@@ -78,3 +78,53 @@ TCP/IP es un grupo de protocolos que trabajan en niveles, que ha sido especifica
 A medida que una unidad de datos pasa de la aplicación hacia la tarjeta de red, pasa a través de sucesivos módulos de TCP/IP. En cada uno de estos módulos se les adiciona información requerida por el nivel TCP/IP equivalente en el otro extremo de la conexión. Asumiendo que la red sea de tipo Ethernet, cuando los datos llegan a la tarjeta de red, se han convertido en una trama Ethernet normalizada. Lo mismo ocurre inversamente en el equipo receptor.
 
 ![Comparación de los niveles OSI y los niveles TCP/IP](https://www.textoscientificos.com/imagenes/redes/tcp-ip-osi.gif)
+
+El modelo de comunicación de datos utilizado por TCP/IP se basa en tres agentes denominados *Procesos*, *Equipos* y *Redes*. 
+Los *procesos* son programas que se ejecutan en los *equipos*, los cuales son computadores interconectados, capaces de soportar múltiples procesos. A su vez, estos equipos se comunican entre sí por medio de la *red*. 
+
+Dentro de la arquitectura de TCP/IP pueden identificarse cuatro niveles principales:
+* **Nivel de enlace**: sirve como interfaz con el nivel físico.
+* **Nivel de Red**: está orientado al manejo y enrutamiento de Datagramas.
+* **Nivel de Transporte**: permite el transporte confiable y no confiable de datos.
+* **Nivel de aplicación**: Provee los Servicios de Red.
+
+### Nivel de Enlace (1)
+Generalmente se encuentra conformado por la tarjeta de red correspondiente en el computador y el software necesario para enlazar la tarjeta con el sistema operativo, las cuales actúan en conjunto para manejar el intercambio de datos entre un equipo, la red a la cual se encuentra conectado y otro equipo dentro de la misma red.
+
+### Nivel de Red (2)
+Se encarga del movimiento de los paquetes a través de la red. 
+Los protocolos principales de este nivel son:
+* **Protocolo IP (Internet Protocol)**: 
+     Es un protocolo **no orientado a conexión** (no garantiza Control de flujo, de secuencia ni reconocimientos), responsable de proveer las funciones que permiten liberar un paquete desde una fuente a un destino, sobre un sistema interconectado de redes. Ejecuta una importante función llamada **enrutamiento**, eligiendo el camino que seguirán los datagramas desde el emisor hasta el receptor. 
+_No orientado a conexión_ significa que no se establece una sesión antes de transmitir los datos. 
+
+* **Protocolo ICMP (Internet Control Message Protocol)**
+     Es un protocolo de soporte que utiliza IP para transmitir información de control y de errores acerca de las transmisiones de paquetes IP.
+
+### Nivel de Transporte (3)
+Proporciona un flujo de datos entre dos equipos, para el nivel superior. Asegura la confiabilidad de los datos entre dos equipos TCP/IP.
+Los protocolos principales de este nivel son:
+
+* **Protocolo TCP (Transmission Control Protocol)**:
+     Provee comunicaciones confiables, orientadas a conexión, para aplicaciones que transmiten grandes cantidades de datos y que requieren un reconocimiento de los datos recibidos. Utiliza un tipo de comunicación llamado *flujo de datos* (Secuencia de bytes). Divide y reensambla los segmentos de los datagramas, al inicio y final de los extremos, respectivamente, para garantizar un flujo ininterrumpido de datos.
+Utiliza **puertos lógicos** para identificar las aplicaciones que intercambian datos.
+_Orientado a conexión_ significa que debe establecerse una sesión antes de que los dispositivos puedan empezar a intercambiar datos.
+
+* **Protocolo UDP(User Datagram Protocol)**:
+Provee comunicaciones no orientadas a conexión y no garantiza la entrega de paquetes. Es un protocolo "no confiable". Para la entrega de datos utiliza un "sobre" con el puerto origen, el puerto destino y los datos.
+
+### Nivel de Aplicación (4)
+Se ejecuta el procesamiento final sobre los datos según la "operación" que se vaya a realizar sobre ellos.
+Sus principales protocolos son:
+* SMTP (Protocolo Simple de Transferencia de Correo): para correo electrónico.
+* FTP (Protocolo de Transferencia de Archivos): para intercambiar archivos entre equipos que ejecutan TCP/IP.
+     * Define los procedimientos para la transferencia de archivos entre dos máquinas.
+     * Aisla al usuario de las variaciones de los sistemas de almacenamiento de archivos entre dos hosts.
+     * Transfiere datos de forma confiable y eficiente.
+* SNMP (Protocolo Simple de Administración de Redes): para la administración de red.
+* Telnet: para login remoto.
+
+Los servicios de este nivel se ejecutan como procesos "**demonios**", que una vez inicializados, esperan a ser llamados para hacer una tarea específica. Una vez se les invoca, el demonio ejecuta su tarea y desaparece. 
+Existen dos tipos de procesos demonio:
+* **Demonio Stand-alone**: Ejecuta toda la tarea de un demonio.
+* **Demonio Servidor**: Divide la tarea en dos procesos: Padre e Hijo.
