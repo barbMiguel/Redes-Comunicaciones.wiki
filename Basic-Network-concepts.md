@@ -1,4 +1,4 @@
-# Networks
+![](https://vignette.wikia.nocookie.net/videojuego/images/e/eb/PC_2018.jpg/revision/latest?cb=20180623034755)# Networks
 A network is a collection of computers and other devices that can send data and receive data from one another, more or less in real timer.
 
 **Node**: any device in the network.
