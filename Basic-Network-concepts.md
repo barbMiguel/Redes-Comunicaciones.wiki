@@ -26,9 +26,10 @@ There are two primary protocols at this level:
 * **The Application Layer:** Is the layer that delivers data to the user.
 ***
 
-# # The Internet
+# The Internet
 Internet is the world's largest IP-based network.
 Each computer on the internet has at least one IP address by wich can be identifyed.
 Other IP networks are called:
 * **internet**: (lowercase i) A High-Security internal network that is not connected to the global Internet.
-
+* **Intranet**: Corporate practices of putting lots of data on internal web servers that are not visible to users outside the local network.
+## Internet Address Blocks
