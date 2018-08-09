@@ -43,8 +43,13 @@ The routers that connect the local networks to the ISP translate these local add
 The hardware and software that sit between the Internet and the local network, chacking all the data that comes in or out to make sure it's kosher, is called a _**firewall**_.
 The firewall, which often is part of the router, may perform other tasks, such as Network Address Translation.
 Firewalls usually operate at the level of the transport or **internet layer**.
+
 ### Proxy Servers
 _Proxy Servers_ are related to firewalls. Proxy server can act as a go-between within connections to the outside world. Proxies can also be used for FTP services and other connections. 
 One of the security advantages of using a proxy server is that external hosts only find out about the proxy server. They do not learn the names and IP addresses of the internal machines, making it more difficult to hack into internal systems. Proxy servers can also be used to implement local caching.
 Proxy servers normally operate at the **application layer**.
 SOCKS proxy servers can operate at **transport layer**.
+
+### The Client/Server Model
+A client/server application typically stores large quantities of data on an expensive, high-powered server or cloud of servers while most of the program logic and the user interface is handled by client software running on relatively cheap personal computers.
+In some cases, the same program may be both a client and a server.
