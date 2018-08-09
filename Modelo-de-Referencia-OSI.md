@@ -68,4 +68,13 @@ Entre los equipos que se comunican, esta capa lidia con:
 * Distintos códigos de caracteres en el computador fuente
 * Distintas formas de representación de la información.
 
-### Nivel de Aplicación
+### Nivel de Aplicación (7)
+Es el único que no es completamente transparente al usuario, pues el usuario o utiliza para interactuar con el software y el hardware.
+
+***
+
+# Pila de Protocolos TCP/IP
+TCP/IP es un grupo de protocolos que trabajan en niveles, que ha sido especificado para permitir la interconexión de redes informáticas y proporcionar comunicaciones en un entorno heterogéneo.
+A medida que una unidad de datos pasa de la aplicación hacia la tarjeta de red, pasa a través de sucesivos módulos de TCP/IP. En cada uno de estos módulos se les adiciona información requerida por el nivel TCP/IP equivalente en el otro extremo de la conexión. Asumiendo que la red sea de tipo Ethernet, cuando los datos llegan a la tarjeta de red, se han convertido en una trama Ethernet normalizada. Lo mismo ocurre inversamente en el equipo receptor.
+
+![Comparación de los niveles OSI y los niveles TCP/IP](https://www.textoscientificos.com/imagenes/redes/tcp-ip-osi.gif)
