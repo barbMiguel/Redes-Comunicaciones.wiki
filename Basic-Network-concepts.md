@@ -4,6 +4,7 @@ A network is a collection of computers and other devices that can send data and 
 **Node**: any device in the network.
 **Host**: A node that is general-purpose computer.
 A **protocol** is a precise set of rules defining how computers communicate: the format of addresses, how data is split into packets, and so on.
+**IP**: Internet Protocol
 IP's two protocols are:
 * IPv4: Which uses 32-bit addresses.
 * IPv6: Which uses 128-bit addresses and adds a few other technical features to assist with routing.
@@ -25,5 +26,4 @@ There are two primary protocols at this level:
 * **The Application Layer:** Is the layer that delivers data to the user.
 ***
 
-### IP, TCP and UDP
-**IP**: Internet Protocol
+
