@@ -83,9 +83,21 @@ Estos dominios agrupan a las organizaciones, teniendo en cuenta el tipo de servi
 La clase **InetAdress** encapsula tanto las direcciones IP numéricas como el nombre de dominio DNS de esas direcciones.
 La clase InetAddress proporciona un acceso neutro a las direcciones IP; esto significa que quien utiliza objetos de esta clase no necesita conocer toda la estructura subyacente y funcionamiento de las mismas, sino que solo debe conocer que ese objeto hace referencia a la ubicación de un objeto dentro de la red.
 
-## Factory Methods
+### Factory Methods
 Los "Métodos de fábrica" de una clase, son aquellos métodos estáticos que devuelven una instancia de esa misma clase.
 Los Factory Methods de la clase InetAddress son:
  * static InetAddress getLocalHost() throws UnkownHostException
  * static InetAddress getByName(String host $"el nombre o su dirección"$) throws UnknownHostException
  * static InetAddress[] getAllByName(String host) throws UnkownHostException
+
+### Introspección: Métodos de Instancia
+ * byte[] getAddress()  | Devuelve un arreglo de bytes correspondientes a la dirección IP representada por este objeto InetAddress.
+ * String getHostName()
+ * String getHostAddress()
+ * boolean isMulticastAddress()
+ * String toString()
+ * boolean equals(Object other)
+
+### Excepciones
+ * UnknownHostException: subclase de IOExcpetion. Indica que el host no pudo identificarse satisfactoriamente.
+ * SecurityException: puede lanzarse si el SecurityManager no permite una operación específica.
