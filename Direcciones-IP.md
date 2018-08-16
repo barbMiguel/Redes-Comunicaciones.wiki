@@ -74,3 +74,18 @@ Los nombres de los dominios se leen de izquierda a derecha, empezando por el nom
 
 ## Jerarquía DNS
 ### Dominio Raíz (Root)
+Este dominio es el nodo origen de toda la jerarquía DNS.
+
+### Dominios de Alto Nivel (Top Level Domains)
+Estos dominios agrupan a las organizaciones, teniendo en cuenta el tipo de servicios que ofrecen.
+
+## Manejo de direcciones IP y nombres DNS con Java: Clase InetAddress
+La clase **InetAdress** encapsula tanto las direcciones IP numéricas como el nombre de dominio DNS de esas direcciones.
+La clase InetAddress proporciona un acceso neutro a las direcciones IP; esto significa que quien utiliza objetos de esta clase no necesita conocer toda la estructura subyacente y funcionamiento de las mismas, sino que solo debe conocer que ese objeto hace referencia a la ubicación de un objeto dentro de la red.
+
+## Factory Methods
+Los "Métodos de fábrica" de una clase, son aquellos métodos estáticos que devuelven una instancia de esa misma clase.
+Los Factory Methods de la clase InetAddress son:
+ * static InetAddress getLocalHost() throws UnkownHostException
+ * static InetAddress getByName(String host $"el nombre o su dirección"$) throws UnknownHostException
+ * static InetAddress[] getAllByName(String host) throws UnkownHostException
