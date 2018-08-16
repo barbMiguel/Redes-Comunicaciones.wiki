@@ -67,3 +67,10 @@ Comunicación básica:
 El Espacio de Nombres de Dominio es una estructura tipo "árbol". Cada dominio (nodo) tiene un nombre asignado y puede contener subdominios.
 El nombre del dominio, identifica la posición del mismo dentro de la base de datos, en relación con su "Dominio padre".
 Un punto separa cada segmento del nombre de cada nodo de red del dominio DNS.
+
+### Nombres de los dominios
+Cada subdominio debe tener un nombre único dentro de su dominio padre, lo cual asegura su unicidad dentro del espacio de nombres DNS.
+Los nombres de los dominios se leen de izquierda a derecha, empezando por el nombre del equipo, hasta llegar al dominio del root. 
+
+## Jerarquía DNS
+### Dominio Raíz (Root)
