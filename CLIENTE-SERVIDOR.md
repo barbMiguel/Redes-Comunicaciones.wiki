@@ -84,3 +84,16 @@ La comunicación ocurre entre diferentes usuarios y servidores dispersos geográ
 ####
 ### Puertos
 Un puerto es un número, entre 0 y 65.536, que permite identificar a un proceso en un computador. 
+Existen dos esquemas de asignación de puertos:
+* Asignación universal
+* Asignación dinámica
+
+### Sockets
+Un socket es un "control de red". Se asocia con un número de puerto, para que el protocolo de transporte pueda identificar la aplicación a la cual se están enviando los datos. 
+Una aplicación crea un socket al especificar tres elementos:
+* La dirección IP del equipo
+* El puerto que la aplicación esté utilizando
+* El tipo de servicio utilizado por la aplicación
+Luego, la aplicación puede utilizar el socket para enviar datos a aplicaciones remotas utilizando un esquema orientado a conexión, para enviar datos de forma confiable. 
+
+Normalmente, en aplicaciones cliente/servidor se utilizan sockets a ambos lados de la comunicación. 
