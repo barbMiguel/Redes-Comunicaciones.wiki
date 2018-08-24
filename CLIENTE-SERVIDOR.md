@@ -81,7 +81,7 @@ La comunicación ocurre entre diferentes usuarios y servidores dispersos geográ
 3. Definir nivel de confianza para la comunicación.
 4. Si se va a utilizar un protocolo que requiera una comunicación continua y confiable entre emisor y receptor, se debe establecer el canal de comunicaciones que permita el flujo de datos entre ellos. 
 5. Utilización o no de multihilos en la programación del servidor. 
-####
+***
 ### Puertos
 Un puerto es un número, entre 0 y 65.536, que permite identificar a un proceso en un computador. 
 Existen dos esquemas de asignación de puertos:
@@ -93,7 +93,13 @@ Un socket es un "control de red". Se asocia con un número de puerto, para que e
 Una aplicación crea un socket al especificar tres elementos:
 * La dirección IP del equipo
 * El puerto que la aplicación esté utilizando
-* El tipo de servicio utilizado por la aplicación
+* El tipo de servicio utilizado por la aplicación.
 Luego, la aplicación puede utilizar el socket para enviar datos a aplicaciones remotas utilizando un esquema orientado a conexión, para enviar datos de forma confiable. 
 
 Normalmente, en aplicaciones cliente/servidor se utilizan sockets a ambos lados de la comunicación. 
+
+***
+### Aplicaciones Cliente/Servidor con Java
+## Sockets en Java
+Un objeto Socket es la representación Java de una conexión de red TCP. 
+Para _cliente_ se usa un objeto de la clase Socket, y para _servidor_ se usa la clase ServerSocket. 
