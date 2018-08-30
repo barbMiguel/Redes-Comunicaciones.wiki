@@ -12,3 +12,8 @@ La capa fìsica es la base sobre la cual se construye la red.
 ![Líneas eléctricas](https://images-na.ssl-images-amazon.com/images/G/30/aplusautomation/vendorimages/04f6660c-3178-4350-b033-9e725907c351.jpg._CB306732215_.jpg)
 Ejemplo de hardware para aprovechar el uso de la red eléctrica para la transmisión de datos es el PLC (Power Line Communications).
 ### Fibra óptica
+Un sistema de transmisión óptico tiene tres componentes clave: la fuente de luz, el medio de transmisión y el detector. 
+Una fibra **multimodal** tiene múltiples ondas viajando y rebotando a distintos ángulos a lo largo de ella.
+Una fibra **monomodal** solo tiene una onda propagándose en línea recta, sin rebotar. 
+
+_**Transmisión de luz a través de fibras**_
