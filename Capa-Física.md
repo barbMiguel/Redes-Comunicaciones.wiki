@@ -22,3 +22,16 @@ _**Transmisión de luz a través de fibras y cables de fibras**_:
 * Se pueden fusionar (fundir) dos piezas de fibra para formar una conexión sólida. 
 
 **Fuentes de Luz**: LED (Light Emitting Diodes) y Láseres semidonductores.
+
+## Transmisión Inalámbrica
+### El espectro electromagnético
+Al conectar una antena del tamaño apropiado a un circuito eléctrico, las ondas electromagnéticas se
+pueden difundir de manera eficiente y un receptor las puede captar a cierta distancia. Toda la comunicación inalámbrica se basa en este principio. 
+**Espectro disperso con salto de frecuencia**, el transmisor salta de frecuencia en frecuencia cientos de veces por segundo.
+**Espectro disperso de secuencia directa**, la cual utiliza una secuencia de códigos para dispersar los datos sobre una banda de frecuencia ancha.
+**UWB  (Ultra-Wide Band)**, envía una serie de pulsos rápidos, los cuales varían sus posiciones para comunicar la información.
+
+### Radiotransmisión
+### Transmisión por microondas
+### Transmisión infrarroja
+### Transmisión por ondas de luz
