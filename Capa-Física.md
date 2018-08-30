@@ -16,4 +16,9 @@ Un sistema de transmisión óptico tiene tres componentes clave: la fuente de lu
 Una fibra **multimodal** tiene múltiples ondas viajando y rebotando a distintos ángulos a lo largo de ella.
 Una fibra **monomodal** solo tiene una onda propagándose en línea recta, sin rebotar. 
 
-_**Transmisión de luz a través de fibras**_
+_**Transmisión de luz a través de fibras y cables de fibras**_:
+* Pueden terminar en conectores e insertarse en clavijas de fibra.
+* Se pueden empalmar en forma mecánica.
+* Se pueden fusionar (fundir) dos piezas de fibra para formar una conexión sólida. 
+
+**Fuentes de Luz**: LED (Light Emitting Diodes) y Láseres semidonductores.
