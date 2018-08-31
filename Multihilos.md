@@ -17,5 +17,16 @@ En términos generales, el sistema operativo es el administrador de los recursos
 ![Estados de un proceso](http://cidecame.uaeh.edu.mx/lcc/mapa/PROYECTO/libro26/Diagrama_de_procesos.png)
 
 ### Gestión de memoria
+* **ROM**: Contiene las instrucciones básicas que el computador puede realizar. No es modificable en forma temporal ni permanente.
+* **RAM**: Es la memoria de trabajo, en ella se guarda la información del software que está en ejecución (incluido el SO) y de los datos con que este software está trabajando. 
+* **Memoria Secundaria**: Esta memoria puede estar dentro del computador en forma permanente (disco duro), o puede ser introducida en él en forma temporal (disquetes). 
+El administrador de memoria del SO utiliza estos tipos de memoria en diferentes etapas de ejecución del sistema de cómputo, pero principalmente, presta una serie de servicios a los procesos, generalmente relacionados con el uso de la memoria RAM:
+     * Solicitar memoria
+     * Liberar memoria
+     * Compartir memoria
+
 ### Comunicación y sincronzación entre proceso
+En el caso de los procesos _independientes_, que no dependen uno del otro, la interacción se presenta cuando compiten por el acceso a los recursos; mientras que en el caso de los _procesos cooperantes_, la interacción se da cuando estos se comunican y sincronizan entre sí para alcanzar un objetivo común.
+Generalmente, la sincronización se logra mediante el uso de semáforos y monitores, los cuales permiten controlar el estado del sistema, especialmente cuando un mismo recurso es solicitado por diversos procesos. 
 ### Construcción y ejecución de los programas
+El hardware de una máquina proporciona las instrucciones básicas para la construcción de los programas; estas instrucciones son mezcladas por el sistema operativo, el cual las multiplica para poder ofrecer muchos más servicios.
