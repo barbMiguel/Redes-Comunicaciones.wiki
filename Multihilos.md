@@ -30,3 +30,4 @@ En el caso de los procesos _independientes_, que no dependen uno del otro, la in
 Generalmente, la sincronización se logra mediante el uso de semáforos y monitores, los cuales permiten controlar el estado del sistema, especialmente cuando un mismo recurso es solicitado por diversos procesos. 
 ### Construcción y ejecución de los programas
 El hardware de una máquina proporciona las instrucciones básicas para la construcción de los programas; estas instrucciones son mezcladas por el sistema operativo, el cual las multiplica para poder ofrecer muchos más servicios.
+Durante la ejecución, podría decirse que se sigue un orden inverso a aquel en el cual se construyó el programa; los datos digitados por el usuario son tomados por el programa dentro del cual está trabajando, cuyas instrucciones son traducidas por el lenguaje en términos que pueda comprender el sistema operativo. Este, a su vez, las traduce a instrucciones que puedan ser ejecutadas por el hardware.
