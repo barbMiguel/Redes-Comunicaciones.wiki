@@ -31,3 +31,13 @@ Generalmente, la sincronización se logra mediante el uso de semáforos y monito
 ### Construcción y ejecución de los programas
 El hardware de una máquina proporciona las instrucciones básicas para la construcción de los programas; estas instrucciones son mezcladas por el sistema operativo, el cual las multiplica para poder ofrecer muchos más servicios.
 Durante la ejecución, podría decirse que se sigue un orden inverso a aquel en el cual se construyó el programa; los datos digitados por el usuario son tomados por el programa dentro del cual está trabajando, cuyas instrucciones son traducidas por el lenguaje en términos que pueda comprender el sistema operativo. Este, a su vez, las traduce a instrucciones que puedan ser ejecutadas por el hardware.
+
+# Multihilos
+La diferencia esencial entre **multihilo** y **multiproceso** consiste en que cada proceso tiene un conjunto completo de variables, mientras que los hilos las comparten. 
+
+## Propiedades de los Hilos
+### Estados de los hilos
+* new
+* runnable
+* blocked
+* dead
