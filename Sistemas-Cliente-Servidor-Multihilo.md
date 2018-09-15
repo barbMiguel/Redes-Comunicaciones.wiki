@@ -1,13 +1,13 @@
 //Implementación del código
 ## Clase ClienteBienvenida
-`package cliente_servidor;
+
+`
+package cliente_servidor;
 import java.io.*;
 import java.net.*;
 import java.util.*;
-
 public class ClienteBienvenida {
-
-	public static void main(java.lang.String[] args){
+public static void main(java.lang.String[] args){
 	
 	Socket cliente;
 	BufferedReader lectorC;
@@ -50,4 +50,5 @@ public class ClienteBienvenida {
 	
 	}
 }
+
 `
