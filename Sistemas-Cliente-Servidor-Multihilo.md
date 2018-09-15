@@ -1,5 +1,5 @@
 //Implementación del código
-## Clase ClienteBienvenida
+### Clase ClienteBienvenida
 
 `
 package cliente_servidor;
@@ -55,3 +55,54 @@ public class ClienteBienvenida {
 }
 	
 `
+
+
+***
+### Clase
+`package cliente_servidor;
+
+import java.net.*;
+import java.io.*;
+
+public class HiloServidorBienvenidaRunnable implements Runnable{
+
+	Socket cliente;
+	BufferedReader lectorHS;
+	PrintWriter escritorHS;
+	
+	public HiloServidorBienvenidaRunnable(Socket solicitud) {
+		super();
+		cliente = solicitud;
+	}
+	
+	@Override
+	public void run() {
+		try{
+			//Se crean los flujos asociados
+			lectorHS = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+			escritorHS = new PrintWriter(cliente.getOutputStream(), true);
+			
+			//Se recibe el nombre y host del usuario
+			String nombre = lectorHS.readLine();
+			String host = lectorHS.readLine();
+			
+			//Se crea el mensaje de respuesta y se envía al cliente
+			String mensaje = "Hola, " + nombre + " en " + host + ", ¡bienvenido(a)!";
+			escritorHS.println(mensaje);
+			
+			//Se cierran los flujos y el socket asociado a la solicitud
+			lectorHS.close();
+			escritorHS.close();
+			cliente.close();
+			
+		}catch(IOException e){
+			e.printStackTrace();
+		}
+		
+	}
+	
+
+}
+`
+***
+
