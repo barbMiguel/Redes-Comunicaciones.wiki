@@ -58,7 +58,7 @@ public class ClienteBienvenida {
 
 
 ***
-### Clase
+### Clase HiloServidorBienvenidaRunnable
 `package cliente_servidor;
 
 import java.net.*;
@@ -105,4 +105,96 @@ public class HiloServidorBienvenidaRunnable implements Runnable{
 }
 `
 ***
+### Clase HiloServidorBienvenidaThread
+`package cliente_servidor;
+import java.net.*;
+import java.io.*;
 
+public class HiloServidorBienvenidaThread extends Thread{
+	
+	Socket cliente;
+	BufferedReader lectorHS;
+	PrintWriter escritorHS;
+	
+	public HiloServidorBienvenidaThread(Socket solicitud){
+		super();
+		cliente = solicitud;
+	}
+	
+	public void run(){
+		try{
+			//Se crean los flujos asociados
+			lectorHS = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
+			escritorHS = new PrintWriter(cliente.getOutputStream(), true);
+			 
+			//Se recibe el nombre y host usuario
+			String nombre = lectorHS.readLine();
+			String host = lectorHS.readLine();
+			
+			//Se crea el mensaje de respuesta y se envía al cliente
+			String mensaje = "Hola, "+ nombre + " en " + host + ", ¡bienvenido(a)!";
+			escritorHS.println(mensaje);
+			
+			//Se cierran los flujos y el socket asociado a la solitud
+			lectorHS.close();
+			escritorHS.close();
+			cliente.close();
+			
+		}catch(IOException e){
+			e.printStackTrace();
+		}
+	}
+
+}
+`
+
+***
+
+### Clase ServidorBienvenidaRunnable
+`package cliente_servidor;
+
+import java.net.*;
+import java.io.*;
+
+public class ServidorBienvenidaRunnable {
+
+	public void main(java.lang.String[] args){
+
+		try{
+			ServerSocket servidor = new ServerSocket(8030);
+			while(true){
+				Socket c = servidor.accept();
+				Thread hilo = new Thread(new HiloServidorBienvenidaThread(c));
+				hilo.start();
+			}
+		}catch(IOException e){
+			e.printStackTrace();
+		}
+	}
+}
+`
+
+***
+
+### Clase ServidorBienvenidaThread
+`package cliente_servidor;
+
+import java.net.*;
+import java.io.*;
+
+public class ServidorBienvenidaThread {
+public static void main(java.lang.String[] args){
+	
+	try{
+		ServerSocket servidor = new ServerSocket(8030);
+		while(true){
+			Socket c = servidor.accept();
+			HiloServidorBienvenidaThread hilo = new HiloServidorBienvenidaThread(c);
+			hilo.start();
+		}
+	}catch(IOException e){
+		e.printStackTrace();
+	}
+}
+}
+`
