@@ -13,3 +13,5 @@ echo server.
 
 Before running those scripts *secure keys* must be generated.
 
+## Generating secure keys
+"To provide the necessary keys, we need to create a keystore to hold the keys. When the applications execute, the keystore must be available to the applications".
