@@ -33,4 +33,24 @@ El **factor de trabajo** para descifrar el sistema mediante una búsqueda exhaus
 **texto plano seleccionado**: El criptoanalista tiene la capacidad de encriptar piezas de texto plano de su propia elección. 
 Los métodos de encriptación se han dividido históricamente en dos categorías: **sistema de cifrado por sustitución** y **sistema de cifrado por transposición**.
 
- 
+***
+## Seguridad en la comunicación
+* IPsec: Se describe en los RFC 2401, 2402 y 2406, entre otros, del Security Architecture for the Internet Protocol. No todos los usuarios desean encriptado (ya que exige muchos recursos computacionales); por esta razón, en lugar de hacerlo opcional, se decidió requerir siempre pero permitir el uso de un algoritmo nulo.
+Cuando IPsec se encuentra en la capa IP, es orientado a conexión. 
+     *SA: Security Association: una conexión simple entre dos puntos finales y tiene un identificador de seguridad asociado con ella. 
+IPsec tiene dos partes principales. La primera describe dos encabezados nuevos que se pueden agregar a los paquetes para transportar el identificador de seguridad, los datos de control de integridad y demás información. La otra parte, ISAKMP (Asociación para Seguridad en Internet y Protocolo de Administración de Claves, del inglés Internet Security Association and Key Management Protocol), se encarga de establecer las claves. ISAKMP es un marco de trabajo. El protocolo principal que realiza el trabajo es IKE (Intercambio de Claves de Internet, del inglés Internet Key Exchange).
+
+IPsec puede utilizarse en uno de dos modos:
+* En el **modo de transporte**, el encabezado IPsec se inserta justo después del encabezado IP. El campo Protocolo del encabezado IP se modifica para indicar que sigue un encabezado IPsec después del encabezado IP normal (antes del encabezado TCP). El encabezado IPsec contiene información de seguridad, principalmente el identificador SA, un nuevo número de secuencia y tal vez una verificación de integridad del campo de carga.
+![Operación de IPSec en modo transporte](http://2.bp.blogspot.com/-IUbNRI7YQSo/UOR_TqRb3GI/AAAAAAAABa0/ZEPo5V5u65g/s1600/ipsectransport.png)
+* En el **modo de túnel**, todo el paquete IP, con encabezado y demás información, se encapsula en el cuerpo de un paquete IP nuevo con un encabezado IP totalmente nuevo. El modo de túnel es útil cuando termina en una ubicación que no sea el destino final. En algunos casos, el final del túnel es una máquina de puerta de enlace de seguridad; por ejemplo, el firewall de una empresa. Éste es el caso común para una VPN (Red Privada Virtual). En este modo, la puerta de enlace de seguridad encapsula y desencapsula paquetes conforme pasan a través de ella. Al terminar el túnel en esta máquina segura, las máquinas en la LAN de la empresa no tienen que estar al tanto de IPsec. Sólo la puerta de enlace de seguridad tiene que saber acerca de ello.
+![Operación de IPSec en modo tunel](http://3.bp.blogspot.com/-PsqWn5DHk58/UOSBeMwYwII/AAAAAAAABbM/3zl-BrFlgaE/s1600/ipsectunel.png)
+
+   *El primer nuevo encabezado es **AH**(Encabezado de Autentificación, del inglés Authentication Header), el cual proporciona la verificación de integridad y la seguridad antirrepetición, pero no la confidencialidad (es decir, no hay encriptación de datos).
+![Formato del datagrama IPv4 con el encabezado de autenticación AH IPsec](http://3.bp.blogspot.com/-g3J3X4aikqI/UOejtQlFoaI/AAAAAAAABbs/kUi_LPr-VTo/s1600/fig122.png)
+![Formato del datagrama IPv6 con el encabezado de autenticación AH IPsec](http://3.bp.blogspot.com/-wfLlUrTPGIo/UOXHz8_K4mI/AAAAAAAABbc/_GMNW9DHvGU/s1600/fig+121.png)
+El encabezado IPsec alternativo es ESP (Carga útil de Encapsulamiento de Seguridad, del inglés
+Encapsulating Security Payload ).
+Es posible que AH sea desplazado en el futuro, pues ESP se encarga tanto de integridad como de confidencialidad, mientras que AH solo se encarga de integridad.
+
+
