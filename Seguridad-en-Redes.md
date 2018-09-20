@@ -21,7 +21,7 @@ Los mensajes a encriptar, conocidos como *texto plano*, se transforman mediante 
 El arte de quebrantar los sistemas de cifrado, es conocido como **criptoanálisis**, y en conjunto con el arte de idearlos (**criptografía**) se conocen como **criptografía**.
 
 _C = EK(P)_ = Indica  que la encriptación del texto plano P mediante el uso de la clave K produce el texto cifrado C.
-_ P = DK(C)_ = Representa la desencriptación de C para obtener el texto plano una vez más.
+_P = DK(C)_ = Representa la desencriptación de C para obtener el texto plano una vez más.
 Por lo tanto, DK(EK(P)) = P
 Esta notación sugiere que E y D son solo funciones matemáticas, lo cual es cierto. 
 Una regla fundamental de la criptografía es que se debe suponer que el criptoanalista conoce los métodos utilizados para encriptar y desencriptar.
