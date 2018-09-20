@@ -6,6 +6,8 @@ Welcome to the **_Redes y Comunicaciones_** wiki!
 
 
 ## Bibliography
+All the information in this repository are taken by these books in order to summarise concepts within them about networks and communications.
+
 * Arboleda, L. (2012). Programación en Red con Java.
 * Harold, E. (2004). Java network programming. "O'Reilly Media, Inc".
 * Tanembaum, A. S. (2003). Redes de computadoras. Pearson educación.
