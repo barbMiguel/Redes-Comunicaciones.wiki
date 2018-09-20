@@ -54,3 +54,7 @@ Encapsulating Security Payload ).
 Es posible que AH sea desplazado en el futuro, pues ESP se encarga tanto de integridad como de confidencialidad, mientras que AH solo se encarga de integridad.
 
 
+
+***
+imágenes tomadas de:
+http://www.tecnodelinglesalcastellano.com/2013/01/protocolos-de-seguridad-ip-ipsec.html#tema8
