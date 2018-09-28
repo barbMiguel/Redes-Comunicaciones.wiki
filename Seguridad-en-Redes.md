@@ -37,7 +37,7 @@ Los métodos de encriptación se han dividido históricamente en dos categorías
 ## Seguridad en la comunicación
 * IPsec: Se describe en los RFC 2401, 2402 y 2406, entre otros, del Security Architecture for the Internet Protocol. No todos los usuarios desean encriptado (ya que exige muchos recursos computacionales); por esta razón, en lugar de hacerlo opcional, se decidió requerir siempre pero permitir el uso de un algoritmo nulo.
 Cuando IPsec se encuentra en la capa IP, es orientado a conexión. 
-     *SA: Security Association: una conexión simple entre dos puntos finales y tiene un identificador de seguridad asociado con ella. 
+     * SA: Security Association: una conexión simple entre dos puntos finales y tiene un identificador de seguridad asociado con ella. 
 IPsec tiene dos partes principales. La primera describe dos encabezados nuevos que se pueden agregar a los paquetes para transportar el identificador de seguridad, los datos de control de integridad y demás información. La otra parte, ISAKMP (Asociación para Seguridad en Internet y Protocolo de Administración de Claves, del inglés Internet Security Association and Key Management Protocol), se encarga de establecer las claves. ISAKMP es un marco de trabajo. El protocolo principal que realiza el trabajo es IKE (Intercambio de Claves de Internet, del inglés Internet Key Exchange).
 
 IPsec puede utilizarse en uno de dos modos:
@@ -72,7 +72,18 @@ Private Networks), que son redes superpuestas sobre redes públicas, pero con mu
 Una ventaja principal de una VPN es la de ser completamente transparente para todo el software de usuario.
 
 ## Seguridad Inalámbrica
+### Seguridad del 802.11
+WPA2 (Acceso Protegido WiFi 2, del inglés WiFi Protected Access 2). Es el sucesor de WEP (Wired Equivalent Privacy). 
+Los estándares principales para autentificarse son: 
+* **802.1X**, en el que el punto de acceso permite al cliente dialogar con el servidor de autentificación y observa el resultado, y 
+* **EAP** (Protocolo de Autentificación Extensible, del inlgés Extensible Authentication Protocol ) (RFC 3748), el cual indica cómo deben interactuar el cliente
+y el servidor de autentificación.
 
+
+Existe un protocolo recomendado para proveer confidencialidad en los mensajes, integridad y autentificación:
+* **CCMP** Es la abreviación
+del nombre: Protocolo de modo de contador con código de autentificación de mensaje mediante encadenamiento de bloques de sistema de cifrado. 
+Para la difusión o multidifusión de mensajes, se utiliza el mismo procedimiento con la clave de grupo.
 
 ***
 imágenes tomadas de:
