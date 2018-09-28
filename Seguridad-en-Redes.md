@@ -53,6 +53,25 @@ El encabezado IPsec alternativo es ESP (Carga útil de Encapsulamiento de Seguri
 Encapsulating Security Payload ).
 Es posible que AH sea desplazado en el futuro, pues ESP se encarga tanto de integridad como de confidencialidad, mientras que AH solo se encarga de integridad.
 
+## Firewalls
+Utilizando IPsec se puede proteger a los datos en tránsito entre los sitios seguros. Sin embargo, IPsec no sirve de nada en una red LAN para controlar fugas de información o intrusos. 
+Los _firewalls_ sson **servidores de seguridad** y sirven como **filtro de paquetes**, inspeccionando todos y cada uno de los paquetes entrantes y salientes. 
+Los paquetes que cumplen cierto criterio descrito en reglas formuladas por el administrador de la red se reenvían en forma normal. Los que fallan la prueba simplemente se descartan. 
+La **DMZ** (**Zona Desmilitarizada**, del inglés DeMilitarized Zone) es la parte de la red de la empresa que se encuentra fuera del perímetro de seguridad.
+Los **firewall con estado** asocian paquetes a las conexiones y usan campos del encabezado TCP/IP para mantener un registro de las conexiones. 
+Si el _firewall_ implementa **puertas de enlace a nivel de aplicación**, el firewall analiza el interior de los paquetes, todavía más allá del encabezado TCP, para ver lo que está haciendo la aplicación. 
+Son dispositivos de capa de red, pero husmean en las capas de transporte y de aplicación para realizar su operación de filtrado. Esto los hace frágiles.
+La encriptación mediante IPSEC u otros esquemas oculta la información de las capas superiores al firewall.
+Los ataques en los que el objetivo del intruso es bloquear el destino en lugar de robar datos se conocen como ataques DoS (Negación de Servicio, del inglés Denial of Service).
+Una variante aún peor es aquella en la que el intruso ha entrado en cientos de computadoras en cualquier parte del mundo, y después ordena a todas ellas que ataquen al mismo objetivo y al mismo tiempo. Un ataque de este tipo se conoce como ataque DDoS (Negación de Servicio Distribuida, del inglés Distributed Denial of Service).
+
+## Redes Privadas Virtuales
+Una red constituida por computadoras de la empresa y líneas telefónicas alquiladas se conoce como **red privada**.
+**VPN** (**Redes Privadas Virtuales**, del inglés Virtual
+Private Networks), que son redes superpuestas sobre redes públicas, pero con muchas propiedades de las redes privadas. Se llaman “virtuales” porque son sólo una ilusión, al igual que los circuitos virtuales no son reales ni la memoria virtual es real.
+Una ventaja principal de una VPN es la de ser completamente transparente para todo el software de usuario.
+
+## Seguridad Inalámbrica
 
 
 ***
