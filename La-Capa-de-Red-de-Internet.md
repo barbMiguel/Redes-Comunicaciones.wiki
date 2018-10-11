@@ -71,6 +71,7 @@ Hay definidos los siguientes encabezados de extensión de IPv6:
 Además el IP que se utiliza para la transferencia de datos, Internet tiene varios protocolos de control complementarios que se utilizan en la capa de red, como ICMP, ARP y DHCP. ICMP y DHCP tienen versiones similares para IPv6; el equivalente de ARP se llama NDP (Protocolo de Descubrimiento de Vecino, del inglés Neighbor Discovery Protocol ) para IPv6.
 * **ICMP: Protocolo de Mensajes de Control en Internet**
 Los enrutadores supervisan muy de cerca el funcionamiento de Internet. Cuando ocurre algo inesperado durante el procesamiento de un paquete en un enrutador,  ICMP (del inglés Internet Control Message Protocol ) informa sobre el evento al emisor.
+Los principales tipos de mensajes ICMP son:
      * **petición de eco**: Los envían los sistemas principales y las pasarelas para probar si un destino está activo y es alcanzable.
      * **petición de información**: Lo envían los sistemas principales y las pasarelas para obtener una dirección de Internet para una red a la que están conectados. Este tipo de mensaje se envía con la parte de red de dirección de destino de IP establecida en un valor de 0.
      * **petición de indicación de la hora**: Se envía para solicitar que la máquina de destino devuelva el valor actual para la hora del día.
