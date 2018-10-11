@@ -49,9 +49,41 @@ Principales características:
      * Simplificación del encabezado
      * Soporte mejorado para las opciones
      * Seguridad
-* Encabezado principal de IPv6:
+* **Encabezado principal de IPv6**:
 ![El encabezado fijo de IPv6](https://community.cisco.com/legacyfs/online/media/ipv6_header.png)
 El campo _Servicios diferenciados_ (originalmente conocido como Clase de tráfico) se utiliza para distinguir la clase de servicio para los paquetes con distintos requerimientos de entrega en tiempo real.
 El campo _Etiqueta de flujo_ proporciona el medio para que un origen y un destino marquen grupos de paquetes que tengan los mismos requerimientos y que la red deba tratar de la misma forma, para formar una seudoconexión.
 El campo _Longitud de carga útil_ indica cuántos bytes van después del encabezado de 40 bytes.
-El campo _Siguiente encabezado_ revela el secreto. La razón por la que pudo simplificarse el encabezado es que puede haber encabezados adicionales (opcionales) de extensión. Este campo indica cuál de los seis encabezados de extensión (en la actualidad), siguen de éste, en caso de que los haya. 
+El campo _Siguiente encabezado_ revela el secreto. La razón por la que pudo simplificarse el encabezado es que puede haber encabezados adicionales (opcionales) de extensión. Este campo indica cuál de los seis encabezados de extensión (en la actualidad), siguen de éste, en caso de que los haya. Si este encabezado es el último encabezado de IP, el campo Siguiente encabezado indica el protocolo de transporte (por ejemplo, TCP, UDP) al que se entregará el paquete.
+El campo _Límite de saltos_ se usa para evitar que los paquetes vivan eternamente.
+Luego vienen los campos _Dirección de origen y Dirección de destino_.  Tras mucho debate y más de unas cuantas palabras inmencionables en un libro de texto académico, se decidió que la mejor medida sería una dirección de 16 bytes de longitud fija. 
+* **Encabezados de extensión** (opcionales):
+Estos encabezados se pueden usar para proporcionar información adicional, pero codificada de una manera eficiente. 
+Hay definidos los siguientes encabezados de extensión de IPv6:
+     * Encaminamiento: enrutamiento extendido, por ejemplo ruta holgada fijada en origen de IPv4.
+     * Fragmentación: fragmentación y montaje
+     * Autenticación: integridad y autenticación, y seguridad
+     * Encapsulado de carga útil: confidencialidad
+     * Opciones de salto a salto: opciones especiales que necesitan procesamiento salto a salto.
+     * Opciones de destino: información opcional que el nodo de destino debe examinar.
+
+### Protocolos de control en Internet
+Además el IP que se utiliza para la transferencia de datos, Internet tiene varios protocolos de control complementarios que se utilizan en la capa de red, como ICMP, ARP y DHCP. ICMP y DHCP tienen versiones similares para IPv6; el equivalente de ARP se llama NDP (Protocolo de Descubrimiento de Vecino, del inglés Neighbor Discovery Protocol ) para IPv6.
+* **ICMP: Protocolo de Mensajes de Control en Internet**
+Los enrutadores supervisan muy de cerca el funcionamiento de Internet. Cuando ocurre algo inesperado durante el procesamiento de un paquete en un enrutador,  ICMP (del inglés Internet Control Message Protocol ) informa sobre el evento al emisor.
+     * **petición de eco**: Los envían los sistemas principales y las pasarelas para probar si un destino está activo y es alcanzable.
+     * **petición de información**: Lo envían los sistemas principales y las pasarelas para obtener una dirección de Internet para una red a la que están conectados. Este tipo de mensaje se envía con la parte de red de dirección de destino de IP establecida en un valor de 0.
+     * **petición de indicación de la hora**: Se envía para solicitar que la máquina de destino devuelva el valor actual para la hora del día.
+     * **petición de máscara de dirección**: Lo envía el sistema principal para conocer la máscara de subred. El sistema principal puede enviar a una pasarela, si conoce la dirección de pasarela, o enviar un mensaje de difusión.
+destino inalcanzable	Se envía cuando una pasarela no puede entregar un datagrama IP.
+     * **interrupción de origen**: Lo envía la máquina de eliminación cuando llegan datagramas demasiado rápidamente para que los procese una pasarela o un sistema principal, con el fin de solicitar que el origen original reduzca la velocidad de envío de datagramas.
+     * **mensaje de redirección**: Se envía cuando una pasarela detecta que algún sistema principal está utilizando una ruta no óptima.
+     * **respuesta de eco**: Lo envía cualquier máquina que recibe una petición de eco de respuesta a la máquina que ha enviado la petición.
+     * **respuesta de información**: Lo envían las pasarelas en respuesta a las peticiones de direcciones de red, especificando los campos de origen y destino del datagrama IP.
+     * **respuesta de indicación de la hora**: Se envía con el valor actual de la hora del día.
+     * **respuesta de máscara de dirección**: Se envía a máquinas que solicitan máscaras de subred.
+     * **problema de parámetro**: Se envía cuando un sistema principal o una pasarela encuentra un problema en una cabecera de datagrama.
+     * **tiempo excedido**: Se envía cuando se cumple lo siguiente:
+          * Cada datagrama IP contiene un contador de tiempo de vida (cuenta de saltos), que disminuye en cada pasarela.
+          * Una pasarela elimina un datagrama porque la cuenta de saltos ha alcanzado un valor de 0.
+     * **Indicación de la hora de Internet**: Se utiliza para registrar las indicaciones de la hora a través de la ruta.
