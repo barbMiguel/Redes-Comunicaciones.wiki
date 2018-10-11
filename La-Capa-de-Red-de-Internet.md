@@ -19,7 +19,7 @@ Las más grandes de estas redes troncales, a la que se conectan todos los demás
 
 ## El protocolo IP versión 4.
 Un datagrama IPv4 consiste en dos partes principales: _el encabezado_ y _el cuerpo o carga útil_. 
-![El encabezado de IPv4](https://ccnadesdecero.es/wp-content/uploads/2017/11/Encabezado-de-paquetes-IPv4.png)
+![El encabezado de IPv4](https://community.cisco.com/legacyfs/online/media/ipv4_header_0.png)
 ### Direcciones IP
 Una característica principal de IPv4 es que sus direcciones consisten en 32 bits. Se refiere a una interfaz de red y no un host. 
 * **Prefijos**:
@@ -40,4 +40,18 @@ Direcciones IP especiales:
 
 * **NAT: Traducción de Dirección de Red**:
 La idea básica detrás de NAT es que el ISP asigne a cada hogar o negocio una sola dirección IP (o a lo más, una pequeña cantidad de éstas) para el tráfico de Internet. Dentro de la red del cliente, cada computadora obtiene una dirección IP única, la cual se utiliza para enrutar el tráfico interno.
-Cuando un proceso desea establecer una conexión TCP con un proceso remoto, se conecta a un puerto TCP sin usar en su propia máquina. Éste se conoce como **puerto de origen** y le indica al código TCP dónde enviar los paquetes entrantes que pertenecen a esta conexión. El proceso también proporciona un puerto de destino para indicar a quién se deben dar los paquetes en el lado remoto
+Cuando un proceso desea establecer una conexión TCP con un proceso remoto, se conecta a un puerto TCP sin usar en su propia máquina. Éste se conoce como **puerto de origen** y le indica al código TCP dónde enviar los paquetes entrantes que pertenecen a esta conexión. El proceso también proporciona un puerto de destino para indicar a quién se deben dar los paquetes en el lado remoto.
+
+### IP versión 6 (SIPP - _Simple Internet Protocol Plus)
+Puesto que utiliza direcciones de 128 bits, es muy poco probable que se vayan a agotar en un futuro previsible. 
+Principales características: 
+     * Direcciones más largas (128 bits)
+     * Simplificación del encabezado
+     * Soporte mejorado para las opciones
+     * Seguridad
+* Encabezado principal de IPv6:
+![El encabezado fijo de IPv6](https://community.cisco.com/legacyfs/online/media/ipv6_header.png)
+El campo _Servicios diferenciados_ (originalmente conocido como Clase de tráfico) se utiliza para distinguir la clase de servicio para los paquetes con distintos requerimientos de entrega en tiempo real.
+El campo _Etiqueta de flujo_ proporciona el medio para que un origen y un destino marquen grupos de paquetes que tengan los mismos requerimientos y que la red deba tratar de la misma forma, para formar una seudoconexión.
+El campo _Longitud de carga útil_ indica cuántos bytes van después del encabezado de 40 bytes.
+El campo _Siguiente encabezado_ revela el secreto. La razón por la que pudo simplificarse el encabezado es que puede haber encabezados adicionales (opcionales) de extensión. Este campo indica cuál de los seis encabezados de extensión (en la actualidad), siguen de éste, en caso de que los haya. 
