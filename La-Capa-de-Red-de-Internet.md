@@ -1,6 +1,6 @@
 ### Los 10 mejores principios
 Que ayudaron a que la Capa de Red tuviera éxito:
-* **1. Asegurarse de que funciona
+* **1. Asegurarse de que funciona**
 * **2. Mantener la simplicidad**
 * **3. Elegir opciones claras**
 * **4. Explotar la modularidad**
